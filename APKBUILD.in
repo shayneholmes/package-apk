@@ -1,15 +1,15 @@
-pkgname=duplicacy
+pkgname=tmpl
 pkgver={{version}}
 pkgrel=0
 pkgdesc="A lock-free deduplication cloud backup tool"
-url="https://github.com/gilbertchen/duplicacy"
+url="https://github.com/tmc/tmpl"
 arch="aarch64"
-license="https://github.com/gilbertchen/duplicacy/blob/master/LICENSE.md"
+license="https://github.com/tmc/tmpl/blob/master/LICENSE.md"
 depends=""
 makedepends=""
 checkdepends=""
 subpackages=""
-source="https://github.com/gilbertchen/duplicacy/releases/download/v$pkgver/duplicacy_linux_arm64_$pkgver"
+source="https://github.com/tmc/tmpl/releases/download/v$pkgver/tmpl_linux_arm64"
 builddir="$srcdir/$pkgname-$pkgver"
 
 prepare() {
@@ -17,17 +17,17 @@ prepare() {
 }
 
 build() {
-	chmod 755 "$srcdir/duplicacy_linux_arm64_$pkgver"
+	chmod 755 "$srcdir/tmpl_linux_arm64"
 }
 
 check() {
-	"$srcdir/duplicacy_linux_arm64_$pkgver"
+	"$srcdir/tmpl_linux_arm64"
 }
 
 package() {
 	ls
 	mkdir -p "$pkgdir/usr/bin"
-	cp "$srcdir/duplicacy_linux_arm64_$pkgver" "$pkgdir/usr/bin/duplicacy"
+	cp "$srcdir/tmpl_linux_arm64" "$pkgdir/usr/bin/tmpl"
 }
 
 sha512sums="

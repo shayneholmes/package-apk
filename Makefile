@@ -1,8 +1,8 @@
 DOCKER_IMAGE=dontpush.example/abuilder
 
-VERSION=2.7.2
+VERSION=1.11
 
-output/duplicacy-$(VERSION)-r0.apk: .docker-image.placeholder keys
+output/tmpl-$(VERSION)-r0.apk: .docker-image.placeholder keys
 	sed 's!{{version}}!$(VERSION)!' \
 		APKBUILD.in > APKBUILD
 	# Update checksums in APKBUILD
