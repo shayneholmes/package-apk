@@ -13,6 +13,7 @@ subpackages="$pkgname-doc $pkgname-bash-completion $pkgname-fish-completion $pkg
 source="
 	rclone-$pkgver.tar.gz::https://github.com/rclone/rclone/archive/refs/tags/v$pkgver.tar.gz
 	update-cronokirby-saferith.patch
+	update-no-backends.patch
 	"
 options="!check net" # tests fail in CI due filesystem access
 
@@ -35,7 +36,7 @@ export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
 #     - CVE-2023-45288
 
 build() {
-	go build
+	go build -trimpath -ldflags -s
 
 	./rclone genautocomplete bash rclone.bash
 	./rclone genautocomplete fish rclone.fish
@@ -86,4 +87,5 @@ package() {
 sha512sums="
 04a0059c3e850aa4b310734f079dc27acd48015ed1741e8a0f2351beb0542b3a0fa4e19b6f242a30b6f17c2e0f3ec9a114174a5201e5584963bc6535dc9d1047  rclone-1.71.0.tar.gz
 6e5d997f1649fe71f45966984bd0978156a2d1d52d9d2e4826f9ea05fcda0eafcae2cacfcac2fbf514fc3ffc559f26255eb822fd2ac3cbcba4003709e79ead94  update-cronokirby-saferith.patch
+632bbc655cae4ec06c32425d6141bba001dee288894643c021e5af294aa85945088bb1189164a66c9b37a024324cf72291c49afc20149542d37c9250df4f18c0  update-no-backends.patch
 "
