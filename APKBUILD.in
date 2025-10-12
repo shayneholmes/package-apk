@@ -9,7 +9,7 @@ arch="all"
 license="MIT"
 makedepends="go"
 checkdepends="fuse"
-subpackages="$pkgname-doc $pkgname-bash-completion $pkgname-fish-completion $pkgname-zsh-completion"
+subpackages="$pkgname-doc"
 source="
 	rclone-$pkgver.tar.gz::https://github.com/rclone/rclone/archive/refs/tags/v$pkgver.tar.gz
 	update-cronokirby-saferith.patch
@@ -37,10 +37,6 @@ export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
 
 build() {
 	go build -trimpath -ldflags -s
-
-	./rclone genautocomplete bash rclone.bash
-	./rclone genautocomplete fish rclone.fish
-	./rclone genautocomplete zsh rclone.zsh
 }
 
 check() {
@@ -71,15 +67,6 @@ package() {
 	install -Dm644 "$builddir"/rclone.1 \
 		"$pkgdir"/usr/share/man/man1/rclone.1
 
-	install -Dm644 "$builddir"/rclone.bash \
-		"$pkgdir"/usr/share/bash-completion/completions/rclone
-
-	install -Dm644 "$builddir"/rclone.fish \
-		"$pkgdir"/usr/share/fish/vendor_completions.d/rclone.fish
-
-	install -Dm644 "$builddir"/rclone.zsh \
-		"$pkgdir"/usr/share/zsh/site-functions/_rclone
-
 	install -Dm644 COPYING \
 		"$pkgdir"/usr/share/licenses/$pkgname/COPYING
 }
@@ -87,5 +74,5 @@ package() {
 sha512sums="
 04a0059c3e850aa4b310734f079dc27acd48015ed1741e8a0f2351beb0542b3a0fa4e19b6f242a30b6f17c2e0f3ec9a114174a5201e5584963bc6535dc9d1047  rclone-1.71.0.tar.gz
 6e5d997f1649fe71f45966984bd0978156a2d1d52d9d2e4826f9ea05fcda0eafcae2cacfcac2fbf514fc3ffc559f26255eb822fd2ac3cbcba4003709e79ead94  update-cronokirby-saferith.patch
-632bbc655cae4ec06c32425d6141bba001dee288894643c021e5af294aa85945088bb1189164a66c9b37a024324cf72291c49afc20149542d37c9250df4f18c0  update-no-backends.patch
+0059fe638abacf36da48c49619c2f01c36e1fbc55a6cfc6780fb356d1d3ddbcd7c972cf053d18f13deaa7537f1396e585affb584926d28e4c23248e1393a7d6a  update-no-backends.patch
 "
