@@ -2,3 +2,5 @@
 src
 keys
 output
+APKBUILD
+pkg/

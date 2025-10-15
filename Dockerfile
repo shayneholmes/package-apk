@@ -1,5 +1,5 @@
-FROM alpine:3.18
-RUN apk --no-cache add alpine-sdk coreutils cmake sudo \
+FROM alpine:3.22
+RUN apk --no-cache add alpine-sdk coreutils cmake go fuse coreutils-sha512sum sudo \
   && adduser -G abuild -g "Alpine Package Builder" -s /bin/ash -D builder \
   && echo "builder ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers \
   && mkdir /packages \
