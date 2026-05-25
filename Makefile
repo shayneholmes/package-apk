@@ -1,6 +1,6 @@
 DOCKER_IMAGE=dontpush.example/abuilder
 
-VERSION=2.7.2
+VERSION=3.2.5
 
 output/duplicacy-$(VERSION)-r0.apk: .docker-image.placeholder keys
 	sed 's!{{version}}!$(VERSION)!' \
