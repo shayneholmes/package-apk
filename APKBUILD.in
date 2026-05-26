@@ -1,23 +1,28 @@
 pkgname=duplicacy
 pkgver={{version}}
-pkgrel=0
-pkgdesc="A lock-free deduplication cloud backup tool"
+pkgrel=1
+pkgdesc="A lock-free deduplication cloud backup tool (mini)"
 url="https://github.com/gilbertchen/duplicacy"
 arch="aarch64"
 license="https://github.com/gilbertchen/duplicacy/blob/master/LICENSE.md"
 depends=""
-makedepends=""
-checkdepends=""
+makedepends="go"
+checkdepends="fuse"
 subpackages=""
-source="https://github.com/gilbertchen/duplicacy/releases/download/v$pkgver/duplicacy_linux_arm64_$pkgver"
-builddir="$srcdir/$pkgname-$pkgver"
+source="
+duplicacy-$pkgver.tar.gz::https://github.com/gilbertchen/duplicacy/archive/refs/tags/v$pkgver.tar.gz
+update-less-backends.patch
+"
+export GOCACHE="${GOCACHE:-"$srcdir/go-cache"}"
+export GOTMPDIR="${GOTMPDIR:-"$srcdir"}"
+export GOMODCACHE="${GOMODCACHE:-"$srcdir/go"}"
 
 prepare() {
 	default_prepare
 }
 
 build() {
-	chmod 755 "$srcdir/duplicacy_linux_arm64_$pkgver"
+	go build duplicacy/duplicacy_main.go
 }
 
 check() {
@@ -25,9 +30,11 @@ check() {
 }
 
 package() {
+	echo "Packaging..."
 	ls
-	mkdir -p "$pkgdir/usr/bin"
-	cp "$srcdir/duplicacy_linux_arm64_$pkgver" "$pkgdir/usr/bin/duplicacy"
+
+	install -Dm755 "$builddir"/duplicacy_main \
+		"$pkgdir"/usr/bin/duplicacy
 }
 
 sha512sums="
